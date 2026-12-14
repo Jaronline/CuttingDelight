@@ -157,11 +157,6 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Check Build Result
-        uses: Jaronline/.github/actions/check-job-or-step-result@main
+      - uses: Jaronline/.github/actions/check-workflow-results@main
         with:
-          result: ${{ needs.build.result }}
-      - name: Check Test Result
-        uses: Jaronline/.github/actions/check-job-or-step-result@main
-        with:
-          result: ${{ needs.test.result }}
+          results: ${{ toJSON(needs.*.result) }}
