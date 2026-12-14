@@ -111,7 +111,7 @@ jobs:
       - name: Run MC Runtime Test
         if: matrix.env == 'client'
         timeout-minutes: 10
-        uses: headlesshq/mc-runtime-test@645691de43520240e1d1e45b4b9a4d9cd9c294a4 # 4.5.2
+        uses: headlesshq/mc-runtime-test@1b891c928eeadfcff3009fbb169b11e15bfd29b5 # 5.1.0
         with:
           mc: ${{ env.MC_VERSION }}
           modloader: ${{ matrix.modloader }}
